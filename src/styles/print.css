@@ -1,0 +1,52 @@
+@media print {
+  /* Hide everything except the paper canvas */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only the paper content */
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  /* Remove shadows and backgrounds for print */
+  .print-area {
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  /* Ensure proper page breaks */
+  .print-page {
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+
+  /* A4 size */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  /* Letter size when specified */
+  @page letter {
+    size: letter;
+    margin: 0;
+  }
+
+  /* Hide UI elements */
+  [class*="toolbar"],
+  [class*="sidebar"],
+  [class*="mode-switch"],
+  button,
+  nav {
+    display: none !important;
+  }
+}
